@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>EntityUpdateRequests.EntityFrameworkCore</PackageId>
+    <Description>Entity Framework Core processing for EntityUpdateRequests: stores requests in your DbContext, applies them with one parameterized UPDATE each (safe to run on several servers at once), retries failures, and runs as a background service. SQL Server dialect included.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lowest supported versions; apps on newer EF Core / .NET versions get their own. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EntityUpdateRequests\EntityUpdateRequests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EntityUpdateRequests.Tests" />
+  </ItemGroup>
+
+</Project>

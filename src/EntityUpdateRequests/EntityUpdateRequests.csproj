@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>EntityUpdateRequests</PackageId>
+    <Description>Queue changes to cached ("denormalized") columns of other entities and apply them later in the background. This package has the request model, typed builders and interfaces, with no dependencies, so domain and application layers can use it. Add EntityUpdateRequests.EntityFrameworkCore to process the requests.</Description>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="EntityUpdateRequests.EntityFrameworkCore" />
+    <InternalsVisibleTo Include="EntityUpdateRequests.Tests" />
+  </ItemGroup>
+
+</Project>

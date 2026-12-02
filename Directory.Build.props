@@ -1,0 +1,25 @@
+<Project>
+  <!-- Shared settings for every project in the repository. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- No LangVersion override: net8.0's default (C# 12). C# 14's span overloads make array.Contains(...)
+         untranslatable inside EF Core 8 queries. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- Bump this before packing a new release: NuGet caches packages by version, so a re-packed
+         package with the same version isn't picked up by projects that already restored it. -->
+    <Version>1.0.0</Version>
+    <Authors>MohamedKonsowa</Authors>
+    <PackageTags>entity-framework-core;ef-core;sql-server;background-jobs;denormalization;outbox</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsPackable)' != 'false'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+</Project>
