@@ -2,8 +2,6 @@
 
 Queue changes to **cached columns of other entities**, such as `Product.SoldQuantity` or `Customer.LastOrderDate`, in the same transaction as the change that causes them. A background processor applies them a few seconds later.
 
-It's the "entities update requests" pattern from InnoFramework (the `EntitiesUpdateRequests` table), packaged for any EF Core application.
-
 | Package | Use it in | Contains |
 | --- | --- | --- |
 | `EntityUpdateRequests` | domain / application layers | The request model, typed builders, and interfaces (`IEntityUpdateRequestQueue`, `IEntityUpdateRequestProcessor`, `IEntityUpdateRequestStore`, `IEntityUpdatesAppliedHandler`). No dependencies. |
